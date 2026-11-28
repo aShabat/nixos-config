@@ -7,7 +7,7 @@
     programs.discord.enable = true;
     xdg.configFile."discord/settings.json".enable = false;
 
-    home.packages = with pkgs; [telegram-desktop bazecor];
+    home.packages = with pkgs; [telegram-desktop bazecor libreoffice nemo];
   };
 
   persist.home.directories = [
@@ -15,5 +15,6 @@
     ".config/discord"
     ".local/share/TelegramDesktop"
     ".config/Bazecor"
+    ".config/libreoffice"
   ];
 }
