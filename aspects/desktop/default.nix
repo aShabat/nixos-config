@@ -1,6 +1,4 @@
-{aspect-utils, ...}: let
-  inherit (aspect-utils) self;
-in {
-  includes = [self.niri self.mango];
-  provides.to-users.includes = [self.desktop-apps];
+{aspect-utils, ...}: {
+  includes = with aspect-utils.self; [niri mango sway];
+  provides.to-users.includes = [aspect-utils.self.desktop-apps];
 }

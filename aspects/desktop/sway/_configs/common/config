@@ -11,10 +11,7 @@ set $term ghostty
     bindsym super+Return exec $term
 
     # Kill focused window
-    bindsym Super+Shift+q kill
-
-    # Start your launcher
-    bindsym Super+d exec $menu
+    bindsym Super+q kill
 
     # Drag floating windows by holding down Super and left mouse button.
     # Resize them with right mouse button + Super.
@@ -24,7 +21,7 @@ set $term ghostty
     floating_modifier Super normal
 
     # Reload the configuration file
-    bindsym Super+Shift+c reload
+    bindsym Super+Shift+r reload
 
     # Exit sway (logs you out of your Wayland session)
     bindsym Super+Shift+e exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit'
@@ -43,6 +40,11 @@ set $term ghostty
 #
 # Workspaces:
 #
+    
+    bindsym Super+Ctrl+right workspace next
+    bindsym Super+Ctrl+left workspace prev
+    bindsym Super+Ctrl+Shift+right move window to workspace next, workspace next
+    bindsym Super+Ctrl+Shift+left move window to workspace prev, workspace next
     # Switch to workspace
     bindsym Super+1 workspace number 1
     bindsym Super+2 workspace number 2
@@ -70,28 +72,15 @@ set $term ghostty
 #
 # Layout stuff:
 #
-    # You can "split" the current object of your focus with
-    # Super+b or Super+v, for horizontal and vertical splits
-    # respectively.
-    bindsym Super+b splith
-    bindsym Super+v splitv
-
     # Switch the current container between different layout styles
-    bindsym Super+s layout stacking
     bindsym Super+w layout tabbed
     bindsym Super+e layout toggle split
 
     # Make the current focus fullscreen
-    bindsym Super+f fullscreen
+    bindsym Super+m fullscreen
 
     # Toggle the current focus between tiling and floating mode
-    bindsym Super+Shift+space floating toggle
-
-    # Swap focus between the tiling area and the floating area
-    bindsym Super+space focus mode_toggle
-
-    # Move focus to the parent container
-    bindsym Super+a focus parent
+    bindsym Super+f floating toggle
 #
 # Scratchpad:
 #
@@ -99,24 +88,11 @@ set $term ghostty
     # You can send windows there and get them back later.
 
     # Move the currently focused window to the scratchpad
-    bindsym Super+Shift+minus move scratchpad
+    bindsym Super+i move scratchpad
 
     # Show the next scratchpad window or hide the focused scratchpad window.
     # If there are multiple scratchpad windows, this command cycles through them.
-    bindsym Super+minus scratchpad show
-#
-# Resizing containers:
-#
-mode "resize" {
-    bindsym Left resize shrink width 10px
-    bindsym Down resize grow height 10px
-    bindsym Up resize shrink height 10px
-    bindsym Right resize grow width 10px
-
-    bindsym Return mode "default"
-    bindsym Escape mode "default"
-}
-bindsym Super+r mode "resize"
+    bindsym Super+z scratchpad show
 #
 # Utilities:
 #
@@ -138,24 +114,6 @@ bindsym Super+r mode "resize"
 
     # Special key to take a screenshot with grim
     bindsym Print exec grim
-
-#
-# Status Bar:
-#
-# Read `man 5 sway-bar` for more information about this section.
-bar {
-    position top
-
-    # When the status_command prints a new line to stdout, swaybar updates.
-    # The default just shows the current date and time.
-    status_command while date +'%Y-%m-%d %X'; do sleep 1; done
-
-    colors {
-        statusline #ffffff
-        background #323232
-        inactive_workspace #32323200 #32323200 #5c5c5c
-    }
-}
 
 include /etc/sway/config.d/*
 
