@@ -1,28 +1,12 @@
-// Input device configuration.
-// Find the full list of options on the wiki:
-// https://niri-wm.github.io/niri/Configuration:-Input
 input {
-    // Next sections include libinput settings.
-    // Omitting settings disables them, or leaves them at their default values.
-    // All commented-out settings here are examples, not defaults.
     touchpad {
         tap
         natural-scroll
     }
 }
 
-/-output "eDP-1" {
-    mode "1920x1080@120.030"
-
-    scale 2
-
-    transform "normal"
-
-    position x=1280 y=0
-}
-
 layout {
-    gaps 16
+    gaps 10
 
     center-focused-column "never"
 
@@ -49,18 +33,13 @@ layout {
 
 }
 
-// Open the Firefox picture-in-picture player as floating by default.
 window-rule {
-    // This app-id regular expression will work for both:
-    // - host Firefox (app-id is "firefox")
-    // - Flatpak Firefox (app-id is "org.mozilla.firefox")
-    match app-id=r#"firefox$"# title="^Picture-in-Picture$"
+    match app-id=r#"firefox-devedition$"# title="^Picture-in-Picture$"
     open-floating true
 }
 
 window-rule {
-  // Rounded corners for a modern look.
-  geometry-corner-radius 20
+  geometry-corner-radius 5 
 
   // Clips window contents to the rounded corner boundaries.
   clip-to-geometry true
