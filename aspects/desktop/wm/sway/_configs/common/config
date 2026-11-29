@@ -37,6 +37,7 @@ set $term ghostty
     bindsym Super+Shift+Down move down
     bindsym Super+Shift+Up move up
     bindsym Super+Shift+Right move right
+
 #
 # Workspaces:
 #

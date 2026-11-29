@@ -22,7 +22,7 @@ rr = 3
 [[rule.tag_rule]]
 id = *
 monitor_name = "HDMI-A-1"
-layout_name = "vertical_tile"
+layout_name = "vertical_scroller"
 
 [[rule.window_rule]]
 app_id = "^discord$"

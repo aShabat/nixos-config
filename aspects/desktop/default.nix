@@ -1,4 +1,4 @@
 {aspect-utils, ...}: {
-  includes = with aspect-utils.self; [niri mango sway];
+  includes = with aspect-utils.self; [wm];
   provides.to-users.includes = [aspect-utils.self.desktop-apps];
 }

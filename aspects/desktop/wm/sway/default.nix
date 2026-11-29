@@ -21,7 +21,7 @@
     ...
   }: {
     xdg.portal.configPackages = [pkgs.sway];
-    home.file.".config/sway".source = config.lib.file.mkOutOfStoreSymlink ("/etc/nixos/aspects/desktop/sway/_configs/" + host.hostName);
+    home.file.".config/sway".source = config.lib.file.mkOutOfStoreSymlink ("/etc/nixos/aspects/desktop/wm/sway/_configs/" + host.hostName);
 
     home.packages = with pkgs; [noctalia playerctl wireplumber swaysome];
   };

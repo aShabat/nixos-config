@@ -23,7 +23,7 @@
     home.file.".config/niri".source = config.lib.file.mkOutOfStoreSymlink ("/etc/nixos/aspects/desktop/niri/configs/" + host.hostName);
 
     home.packages = with pkgs; [noctalia xwayland-satellite playerctl];
-    home.file.".config/noctalia".source = config.lib.file.mkOutOfStoreSymlink "/etc/nixos/aspects/desktop/niri/noctalia/";
+    home.file.".config/noctalia".source = config.lib.file.mkOutOfStoreSymlink "/etc/nixos/aspects/desktop/wm/niri/noctalia/";
   };
 
   persist.home.directories = [".local/state/noctalia" ".local/state/wireplumber"];
