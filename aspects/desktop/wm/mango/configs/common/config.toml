@@ -156,6 +156,9 @@ swipe_min_threshold = 1
 # mouse
 # need relogin to make it apply
 mouse_natural_scrolling = 0
+mouse_accel_profile = 1
+mouse_accel_speed = -0.1
+mouse_scroll_button = 273
 
 # Appearance
 gap_inner_horizontal = 5
@@ -213,13 +216,17 @@ overlay_color = 0x14a57cff
 "super+z" = "toggle_scratchpad"
 "super+shift+plus" = "resizewin,100,100"
 "super+minus" = "resizewin,-100,-100"
-"super+equal" = "togglemaximizescreen,"
+"super+equal" = "switch_proportion_preset,"
 
 # tag switch
 "super+ctrl+left" = "viewtoleft_have_client,0"
 "super+ctrl+right" = "viewtoright_have_client,0"
+"super+ctrl+down" = "view,9"
+"super+ctrl+up" = "view,1"
 "super+ctrl+shift+left" = "tagtoleft,0"
 "super+ctrl+shift+right" = "tagtoright,0"
+"super+ctrl+shift+down" = "tag,9"
+"super+ctrl+shift+up" = "tag,1"
 "super+1" = "view,1,0"
 "super+2" = "view,2,0"
 "super+3" = "view,3,0"
@@ -309,6 +316,3 @@ exec_once = ["noctalia", "Discord", "Telegram -startintray", "firefox-devedition
 "XF86AudioNext" = "spawn,playerctl next"
 "XF86AudioPrev" = "spawn,playerctl previous"
 "XF86AudioPlay" = "spawn,playerctl play-pause"
-
-[global]
-exec_once = ["Discord" "Telegram -startintray" "firefox-devedition"]
