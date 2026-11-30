@@ -216,8 +216,8 @@ overlay_color = 0x14a57cff
 "super+equal" = "togglemaximizescreen,"
 
 # tag switch
-"super+ctrl+left" = "viewtoleft,0"
-"super+ctrl+right" = "viewtoright,0"
+"super+ctrl+left" = "viewtoleft_have_client,0"
+"super+ctrl+right" = "viewtoright_have_client,0"
 "super+ctrl+shift+left" = "tagtoleft,0"
 "super+ctrl+shift+right" = "tagtoright,0"
 "super+1" = "view,1,0"
