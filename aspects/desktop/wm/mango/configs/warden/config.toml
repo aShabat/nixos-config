@@ -1,6 +1,6 @@
 [global]
 source = ["~/.config/mango-common/config.toml"]
-exec_once = ["gamescope --steam -W 1920 -H 1080 -f -- steam"]
+exec_once = ["gamescope --steam -W 1920 -H 1080 -f -- steam", "ghostty --title=btop -e btop", "Discord"]
 
 [[rule.monitor_rule]]
 name = "^DP-3$"
@@ -24,18 +24,25 @@ rr = 3
 id = *
 monitor_name = "HDMI-A-1"
 layout_name = "vertical_scroller"
+scroller_default_proportion = 0.3
 
 [[rule.window_rule]]
 app_id = "^discord$"
 monitor = "HDMI-A-1"
 tags = 1
-scroller_proportion = 0.35
+is_open_silent = 1
+
+[[rule.window_rule]]
+title = "btop"
+monitor = "HDMI-A-1"
+tags = 1
 is_open_silent = 1
 
 [[rule.window_rule]]
 title = "^Picture-in-Picture$"
 app_id = "^firefox-devedition$"
 monitor = "HDMI-A-1"
+scroller_proportion = 0.4
 tags = 1
 
 [[rule.window_rule]]
