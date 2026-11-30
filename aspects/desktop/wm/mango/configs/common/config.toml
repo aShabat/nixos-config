@@ -205,13 +205,15 @@ overlay_color = 0x14a57cff
 # switch window status
 "super+g" = "toggleglobal,"
 "super+f" = "togglefloating,"
-"super+a" = "togglemaximizescreen,"
 "super+m" = "togglefullscreen,"
 "super+shift+m" = "togglefakefullscreen,"
 "super+i" = "minimized,"
 "super+o" = "toggleoverlay,"
 "super+shift+I" = "restore_minimized"
 "super+z" = "toggle_scratchpad"
+"super+shift+plus" = "resizewin,100,100"
+"super+minus" = "resizewin,-100,-100"
+"super+equal" = "togglemaximizescreen,"
 
 # tag switch
 "super+ctrl+left" = "viewtoleft,0"
@@ -273,40 +275,8 @@ overlay_color = 0x14a57cff
 # tile,scroller,grid,deck,monocle,center_tile,vertical_tile,vertical_scroller
 
 [[rule.tag_rule]]
-id = 1
-layout_name = "tile"
-
-[[rule.tag_rule]]
-id = 2
-layout_name = "tile"
-
-[[rule.tag_rule]]
-id = 3
-layout_name = "tile"
-
-[[rule.tag_rule]]
-id = 4
-layout_name = "tile"
-
-[[rule.tag_rule]]
-id = 5
-layout_name = "tile"
-
-[[rule.tag_rule]]
-id = 6
-layout_name = "tile"
-
-[[rule.tag_rule]]
-id = 7
-layout_name = "tile"
-
-[[rule.tag_rule]]
-id = 8
-layout_name = "tile"
-
-[[rule.tag_rule]]
-id = 9
-layout_name = "tile"
+id="*"
+layout_name = "scroller"
 
 # layer rule
 
