@@ -316,3 +316,11 @@ exec_once = ["noctalia", "Discord", "Telegram -startintray", "firefox-devedition
 "XF86AudioNext" = "spawn,playerctl next"
 "XF86AudioPrev" = "spawn,playerctl previous"
 "XF86AudioPlay" = "spawn,playerctl play-pause"
+
+[[rule.window_rule]]
+app_id = "^org.telegram.desktop$"
+is_floating = 1
+is_overlay = 1
+height = 1
+width = 0.5
+offset_x = 0.25
