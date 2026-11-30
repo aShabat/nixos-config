@@ -23,6 +23,7 @@ conform.setup {
     lua = { 'stylua' },
     fish = { 'fish_indent' },
     uiua = { 'uiua' },
+    json = { 'fixjson' },
   },
   default_format_opts = { lsp_format = 'fallback' },
   format_on_save = { timeout_ms = 500, lsp_format = 'fallback' },

@@ -34,6 +34,7 @@ in {
     stylua
     lua-language-server
     fish-lsp
+    fixjson
   ];
 
   scripts = common-scripts // host-scripts;
