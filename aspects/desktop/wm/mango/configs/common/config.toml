@@ -294,7 +294,7 @@ animation_type_close = "zoom"
 layer_name = "rofi"
 
 [global]
-exec_once = ["noctalia"]
+exec_once = ["noctalia", "Discord", "Telegram -startintray", "firefox-devedition"]
 
 [bind.default]
 "super+space" = "spawn,noctalia msg panel-toggle launcher"
@@ -309,3 +309,6 @@ exec_once = ["noctalia"]
 "XF86AudioNext" = "spawn,playerctl next"
 "XF86AudioPrev" = "spawn,playerctl previous"
 "XF86AudioPlay" = "spawn,playerctl play-pause"
+
+[global]
+exec_once = ["Discord" "Telegram -startintray" "firefox-devedition"]

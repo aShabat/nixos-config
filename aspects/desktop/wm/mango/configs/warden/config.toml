@@ -1,5 +1,6 @@
 [global]
 source = ["~/.config/mango-common/config.toml"]
+exec_once = ["gamescope --steam -W 1920 -H 1080 -f -- steam"]
 
 [[rule.monitor_rule]]
 name = "^DP-3$"
@@ -8,7 +9,7 @@ height = 1080
 refresh = 144
 x = 1080
 y = 470
-primary=1
+primary = 1
 
 [[rule.monitor_rule]]
 name = "^HDMI-A-1$"
@@ -28,6 +29,8 @@ layout_name = "vertical_scroller"
 app_id = "^discord$"
 monitor = "HDMI-A-1"
 tags = 1
+scroller_proportion = 0.35
+is_open_silent = 1
 
 [[rule.window_rule]]
 title = "^Picture-in-Picture$"
@@ -39,3 +42,4 @@ tags = 1
 app_id = "^gamescope$"
 monitor = "DP-3"
 tags = 9
+is_open_silent = 1
