@@ -34,3 +34,8 @@ title = "^Picture-in-Picture$"
 app_id = "^firefox-devedition$"
 monitor = "HDMI-A-1"
 tags = 1
+
+[[rule.window_rule]]
+app_id = "^gamescope$"
+monitor = "DP-3"
+tags = 9

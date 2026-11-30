@@ -4,6 +4,9 @@ in {
   nixos = {pkgs, ...}: {
     programs.steam = {
       enable = true;
+      gamescopeSession = {
+        enable = true;
+      };
       package = pkgs.steam.override {
         extraEnv = {
           HOME = steam-home;
@@ -12,6 +15,37 @@ in {
           XDG_STATE_HOME = "${steam-home}/.local/state";
           XDG_CACHE_HOME = "/home/anton/.cache";
         };
+      };
+    };
+
+    programs.gamemode.enable = true;
+  };
+
+  homeManager = {
+    xdg.desktopEntries.steam = {
+      name = "Steam";
+      comment = "Steam";
+      exec = "gamescope --steam -W 1920 -H 1080 -f -- steam %U";
+      icon = "steam";
+      terminal = false;
+      categories = ["Network" "FileTransfer" "Game"];
+      mimeType = ["x-scheme-handler/steam" "x-scheme-handler/steamlink"];
+      prefersNonDefaultGPU = true;
+      settings."X-KDE-RunOnDiscreteGpu" = "true";
+
+      actions = {
+        Store.exec = "steam steam://store";
+        Community.exec = "steam steam://url/CommunityHome/";
+        Library.exec = "steam steam://open/games";
+        Servers.exec = "steam steam://open/servers";
+        Screenshots.exec = "steam steam://open/screenshots";
+        News.exec = "steam steam://openurl/https://store.steampowered.com/news";
+        Settings.exec = "steam steam://open/settings";
+        BigPicture = {
+          name = "Big Picture";
+          exec = "steam steam://open/bigpicture";
+        };
+        Friends.exec = "steam steam://open/friends";
       };
     };
   };
