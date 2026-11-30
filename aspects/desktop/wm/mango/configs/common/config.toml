@@ -139,7 +139,7 @@ drag_tile_small = 1
 repeat_rate = 25
 repeat_delay = 600
 numlock_on = 0
-xkb_rules_layout = "us"
+xkb_rules_layout = "us,ru,il"
 
 # Trackpad
 # need relogin to make it apply
@@ -245,6 +245,11 @@ overlay_color = 0x14a57cff
 "super+alt+right" = "focusmon,right"
 "super+alt+shift+left" = "tagmon,left"
 "super+alt+shift+right" = "tagmon,right"
+
+# keyboard layout
+"alt+shift+1" = "switch_keyboard_layout,1"
+"alt+shift+2" = "switch_keyboard_layout,2"
+"alt+shift+3" = "switch_keyboard_layout,3"
 
 [mousebind.default]
 
