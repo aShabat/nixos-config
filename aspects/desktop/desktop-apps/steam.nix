@@ -4,9 +4,6 @@ in {
   nixos = {pkgs, ...}: {
     programs.steam = {
       enable = true;
-      gamescopeSession = {
-        enable = true;
-      };
       package = pkgs.steam.override {
         extraEnv = {
           HOME = steam-home;
@@ -17,6 +14,8 @@ in {
         };
       };
     };
+
+    programs.gamescope.enable = true;
 
     programs.gamemode.enable = true;
   };
