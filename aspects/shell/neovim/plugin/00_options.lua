@@ -16,6 +16,7 @@ vim.opt.smartindent = true
 vim.opt.autoindent = true
 
 vim.opt.wrap = true
+vim.opt.foldenable = false
 
 vim.opt.incsearch = true
 vim.opt.hlsearch = true
