@@ -11,6 +11,7 @@
       close-lid
       unfree
       boot
+      swap
     ];
   };
 }
