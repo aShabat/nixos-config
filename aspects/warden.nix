@@ -10,6 +10,12 @@
     modulesPath,
     ...
   }: {
+    boot.kernel.sysctl = {
+      "kernel.sysrq" = 1;
+      "kernel.panic" = 10;
+    };
+    services.journald.settings.Journal.SyncIntervalSec = "1s";
+
     imports = [
       (modulesPath + "/installer/scan/not-detected.nix")
     ];
