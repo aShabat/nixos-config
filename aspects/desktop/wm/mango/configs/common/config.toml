@@ -264,6 +264,7 @@ overlay_color = 0x14a57cff
 # btn_left and btn_right can't bind none mod key
 "super+btn_left" = "moveresize,curmove"
 "super+btn_right" = "moveresize,curresize"
+"super+btn_middle" = "killclient"
 
 [axisbind.default]
 
