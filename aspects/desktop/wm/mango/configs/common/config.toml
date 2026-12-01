@@ -301,7 +301,7 @@ animation_type_close = "zoom"
 layer_name = "rofi"
 
 [global]
-exec_once = ["noctalia", "Discord", "Telegram -startintray", "firefox-devedition"]
+exec_once = ["noctalia", "Discord", "Telegram -startintray", "zapzap", "firefox-devedition"]
 
 [bind.default]
 "super+space" = "spawn,noctalia msg panel-toggle launcher"

@@ -9,6 +9,7 @@
 
     home.packages = with pkgs; [
       telegram-desktop
+      zapzap
       bazecor
       libreoffice
       nemo
@@ -20,6 +21,7 @@
     ".local/share/pki"
     ".config/discord"
     ".local/share/TelegramDesktop"
+    ".local/share/ZapZap"
     ".config/Bazecor"
     ".config/libreoffice"
     ".config/spotify"
