@@ -38,6 +38,8 @@
             "alt+c=copy_to_clipboard"
             "alt+v=paste_from_clipboard"
           ];
+
+          confirm-close-surface = false;
         };
       };
     };
