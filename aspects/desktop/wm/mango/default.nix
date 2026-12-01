@@ -27,7 +27,7 @@
     host,
     ...
   }: {
-    home.packages = with pkgs; [noctalia playerctl wireplumber];
+    home.packages = with pkgs; [noctalia playerctl wireplumber wl-clipboard];
 
     home.file.".config/mango".source = config.lib.file.mkOutOfStoreSymlink ("/etc/nixos/aspects/desktop/wm/mango/configs/" + host.hostName);
     home.file.".config/mango-common".source = config.lib.file.mkOutOfStoreSymlink "/etc/nixos/aspects/desktop/wm/mango/configs/common";
