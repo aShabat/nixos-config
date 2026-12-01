@@ -16,10 +16,10 @@
           font-size = 12;
           font-family = [
             "Firacode Nerd Font Mono"
+            "Uiua386"
             "Unifont"
             "Unifont Upper"
             "Unifont CSUR"
-            "Uiua386"
           ];
           font-family-italic = [
             "VictorMono Nerd Font Mono"
