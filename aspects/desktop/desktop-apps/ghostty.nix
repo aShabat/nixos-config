@@ -1,12 +1,25 @@
-{
-  homeManager = {pkgs, ...}: {
+{inputs, ...}: {
+  flake-file.inputs.uiua = {
+    url = "github:uiua-lang/uiua";
+    inputs = {
+      nixpkgs.follows = "nixpkgs";
+      flake-parts.follows = "flake-parts";
+    };
+  };
+  homeManager = {
+    pkgs,
+    host,
+    ...
+  }: let
+    uiua_pkgs = inputs.uiua.packages.${host.system};
+  in {
     home.packages = with pkgs; [
       nerd-fonts.fira-code
       unifont
       unifont_upper
       unifont-csur
       nerd-fonts.victor-mono
-      uiua386
+      uiua_pkgs.fonts
     ];
     programs = {
       ghostty = {
@@ -16,7 +29,6 @@
           font-size = 12;
           font-family = [
             "Firacode Nerd Font Mono"
-            "Uiua386"
             "Unifont"
             "Unifont Upper"
             "Unifont CSUR"
@@ -37,6 +49,9 @@
             "alt+shift+r=reload_config"
             "alt+c=copy_to_clipboard"
             "alt+v=paste_from_clipboard"
+          ];
+          font-codepoint-map = [
+            "U+2198,U+2199,U+2202,U+2208,U+220A,U+221A,U+221E,U+2227-U+2229,U+222B,U+2260,U+2261,U+2264,U+2265,U+2282,U+2283,U+229C,U+22A2,U+22A3,U+22A5,U+2305,U+2500,U+250C,U+2514,U+2574,U+25A1,U+25C7,U+25E0,U+25E1,U+25EB,U+25F0,U+25F4=Uiua386h"
           ];
 
           confirm-close-surface = false;
