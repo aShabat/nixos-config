@@ -19,9 +19,11 @@
 
   persist.home.directories = [
     ".local/share/pki"
+    ".pki"
     ".config/discord"
     ".local/share/TelegramDesktop"
     ".local/share/ZapZap"
+    ".config/ZapZap"
     ".config/Bazecor"
     ".config/libreoffice"
     ".config/spotify"
