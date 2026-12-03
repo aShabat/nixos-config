@@ -35,6 +35,8 @@ in {
     lua-language-server
     fish-lsp
     fixjson
+    babashka
+    cljfmt
   ];
 
   scripts = common-scripts // host-scripts;
