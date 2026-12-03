@@ -30,9 +30,18 @@
     home.file.".config/nvim".source =
       config.lib.file.mkOutOfStoreSymlink "/etc/nixos/aspects/shell/neovim";
 
-    home.activation.syncVimPack = config.lib.dag.entryAfter ["writeBoundary"] ''
-      ${my-nvim}/bin/nvim --headless '+lua vim.pack.update({}, { target = "lockfile", force = true })' +qa
-    '';
+    systemd.user.services.nvim-pack-sync = {
+      Unit.Description = "Install Neovim plugins pinned in nvim-pack-lock.json";
+      Service = {
+        Type = "oneshot";
+        ExecStart = ''
+          ${my-nvim}/bin/nvim --headless +qa
+        '';
+        Restart = "on-failure";
+        RestartSec = "30s";
+      };
+      Install.WantedBy = ["default.target"];
+    };
   };
 
   persist.home.directories = [
