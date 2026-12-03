@@ -20,15 +20,32 @@ in {
     programs.gamemode.enable = true;
   };
 
-  homeManager = {
-    pkgs,
-    config,
-    ...
-  }: let
+  homeManager = {pkgs, ...}: let
     steam_games = utils.mkScript pkgs ./steam_games.clj;
   in {
-    home.activation.steam-games =
-      config.lib.dag.entryAfter ["writeBoundary"] "${steam_games}/bin/steam_games";
+    systemd.user.services.steam-game-entries = {
+      Unit = {
+        Description = "Generate XDG entries for installed Steam games";
+        ConditionPathIsDirectory = "${steam-home}/.local/share/Steam/steamapps";
+      };
+      Service = {
+        Type = "oneshot";
+        ExecStart = "${steam_games}/bin/steam_games";
+      };
+      Install.WantedBy = ["default.target"];
+    };
+
+    systemd.user.paths.steam-game-entries = {
+      Unit.Description = "Watch the Steam library for game installs and removals";
+      Path = {
+        PathChanged = [
+          "${steam-home}/.local/share/Steam/steamapps"
+          "${steam-home}/.local/share/Steam/steamapps/downloading"
+        ];
+        Unit = "steam-game-entries.service";
+      };
+      Install.WantedBy = ["default.target"];
+    };
 
     xdg.desktopEntries.steam = {
       name = "Steam";
