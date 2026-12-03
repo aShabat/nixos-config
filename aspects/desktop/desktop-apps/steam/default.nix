@@ -1,4 +1,4 @@
-{...}: let
+{utils, ...}: let
   steam-home = "/persistent/steam-home";
 in {
   nixos = {pkgs, ...}: {
@@ -21,6 +21,15 @@ in {
   };
 
   homeManager = {
+    pkgs,
+    config,
+    ...
+  }: let
+    steam_games = utils.mkScript pkgs ./steam_games.clj;
+  in {
+    home.activation.steam-games =
+      config.lib.dag.entryAfter ["writeBoundary"] "${steam_games}/bin/steam_games";
+
     xdg.desktopEntries.steam = {
       name = "Steam";
       comment = "Steam";
