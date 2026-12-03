@@ -18,12 +18,20 @@
             (second m)))
         lines))
 
+(defn find-logo [appid]
+  (let [librarycache (str steam-root "/appcache/librarycache/" appid)
+        globs '("logo.png" "library_600x900.jpg" "library_hero.jpg" "header.jpg")]
+    (or
+     (str (some #(first (fs/glob librarycache %)) globs))
+     "steam")))
+
 (defn installed-game [manifest]
   (let [lines (fs/read-all-lines manifest)
         appid (get-key lines "appid")
-        name (get-key lines "name")]
+        name (get-key lines "name")
+        icon (find-logo appid)]
     (when (and appid name (not (re-matches tool-name? name)))
-      {:appid appid :name name :icon "steam"})))
+      {:appid appid :name name :icon icon})))
 
 (defn desktop-entry [{:keys [appid name icon]}]
   (str/join "\n" ["[Desktop Entry]"
