@@ -8,6 +8,12 @@
         prompt.image_preview = true;
         session.image_preview = true;
       };
+      settings.mcp.servers = {
+        devenv = {
+          type = "local";
+          command = ["devenv" "mcp"];
+        };
+      };
     };
   };
 
