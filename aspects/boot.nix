@@ -1,6 +1,14 @@
 {
-  nixos = {pkgs, ...}: let
+  nixos = {
+    pkgs,
+    host,
+    ...
+  }: let
     toml = pkgs.formats.toml {};
+    hostKernelModules =
+      if host.name == "warden"
+      then ["amdgpu"]
+      else [];
   in {
     boot = {
       loader = {
@@ -11,6 +19,18 @@
         };
         efi.canTouchEfiVariables = true;
       };
+      plymouth = {
+        enable = true;
+        theme = "spinner";
+      };
+      consoleLogLevel = 3;
+      kernelParams = [
+        "quiet"
+        "rt.udev.log_level=3"
+        "rd.systemd.show_status=auto"
+        # "plymouth.debug"
+      ];
+      kernelModules = hostKernelModules;
     };
 
     services.greetd = {
