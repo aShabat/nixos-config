@@ -3,6 +3,7 @@
     services.qbittorrent
     services.jellyfin
     services.servarr
+    services.harmonia
   ];
 
   nixos = {

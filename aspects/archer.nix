@@ -1,6 +1,7 @@
 {den, ...}: {
   includes = with den.aspects; [
     desktop
+    services.harmonia.client
   ];
 
   nixos = {
