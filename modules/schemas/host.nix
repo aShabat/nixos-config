@@ -9,7 +9,7 @@
       ssh.netbird
       nix
       close-lid
-      unfree
+      nixpkgs
       boot
       swap
     ];

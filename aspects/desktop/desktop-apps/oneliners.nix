@@ -1,10 +1,21 @@
-{
+{inputs, ...}: {
   nixos = {pkgs, ...}: {
     services.udev.packages = with pkgs; [bazecor];
   };
 
-  homeManager = {pkgs, ...}: {
-    programs.discord.enable = true;
+  homeManager = {
+    pkgs,
+    host,
+    ...
+  }: {
+    programs.discord = {
+      enable = true;
+      package =
+        (import inputs.nixpkgs-stable {
+          inherit (host) system;
+          config.allowUnfree = true;
+        }).discord;
+    };
     xdg.configFile."discord/settings.json".enable = false;
 
     home.packages = with pkgs; [
