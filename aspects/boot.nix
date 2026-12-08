@@ -21,7 +21,7 @@
       };
       plymouth = {
         enable = true;
-        theme = "spinner";
+        theme = "tribar";
       };
       consoleLogLevel = 3;
       kernelParams = [
