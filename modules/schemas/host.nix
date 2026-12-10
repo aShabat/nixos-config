@@ -3,15 +3,16 @@
     includes = with den.aspects; [
       den.batteries.user-aspects
 
-      networking
+      boot
+      close-lid
+      swap
+      nix
+      nixpkgs
       impermanence
+      networking
+      printing
       ssh
       ssh.netbird
-      nix
-      close-lid
-      nixpkgs
-      boot
-      swap
     ];
   };
 }
