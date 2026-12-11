@@ -13,6 +13,8 @@
       printing
       ssh
       ssh.netbird
+
+      services.syncthing
     ];
   };
 }
