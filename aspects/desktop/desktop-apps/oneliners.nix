@@ -23,7 +23,7 @@
       zapzap
       bazecor
       libreoffice
-      nemo
+      nemo-with-extensions
       spotify
     ];
   };
