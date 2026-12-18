@@ -75,5 +75,5 @@ in {
     };
   };
 
-  persist.home.directories = [".steam" ".local/share/Steam" ".local/share/vulkan"];
+  persist.home.directories = [".steam" ".local/share/Steam" ".local/share/vulkan" ".cache/mesa_shader_cache"];
 }
