@@ -9,5 +9,10 @@
     networking.firewall.interfaces.wl0.allowedTCPPorts = [8384];
   };
 
-  persist.directories = ["/var/lib/syncthing"];
+  persist.directories = [
+    {
+      directory = "/var/lib/syncthing";
+      user = "anton";
+    }
+  ];
 }
