@@ -257,6 +257,8 @@ overlay_color = 0x14a57cff
 "alt+shift+2" = "switch_keyboard_layout,2"
 "alt+shift+3" = "switch_keyboard_layout,3"
 
+"print" = "spawn,screenshot"
+
 [mousebind.default]
 
 # Mouse Button Bindings
