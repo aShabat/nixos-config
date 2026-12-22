@@ -7,7 +7,7 @@ vim.api.nvim_create_autocmd('PackChanged', {
   callback = function(ev)
     local name, kind = ev.data.spec.name, ev.data.kind
 
-    if name == 'blink.cmp' and kind ~= 'delete' then require('blink.cmp').build():pwait() end
+    if name == 'blink.cmp' and kind ~= 'delete' then require('blink.cmp').build() end
   end,
 })
 

@@ -7,6 +7,9 @@ vim.pack.add {
 local nvim_treesitter = require 'nvim-treesitter'
 
 nvim_treesitter.install({ 'nix', 'lua', 'fennel', 'c', 'vim', 'vimdoc', 'query' }, {})
+vim.api.nvim_create_autocmd('PackChanged', {
+  callback = function(ev) nvim_treesitter.update() end,
+})
 
 local group = vim.api.nvim_create_augroup('user.treesitter', { clear = true })
 
@@ -21,7 +24,7 @@ vim.api.nvim_create_autocmd('FileType', {
   pattern = filetypes,
   callback = function()
     vim.treesitter.start()
-    vim.bo.indentexpr = "v:lua()require'nvim-treesitter'.indentexpr()"
+    vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
     return nil
   end,
   group = group,
