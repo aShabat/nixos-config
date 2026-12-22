@@ -8,7 +8,11 @@ local nvim_treesitter = require 'nvim-treesitter'
 
 nvim_treesitter.install({ 'nix', 'lua', 'fennel', 'c', 'vim', 'vimdoc', 'query' }, {})
 vim.api.nvim_create_autocmd('PackChanged', {
-  callback = function(ev) nvim_treesitter.update() end,
+  callback = function(ev)
+    if ev.data.spec.name == 'nvim-treesitter' and ev.data.kind ~= 'delete' then
+      nvim_treesitter.update()
+    end
+  end,
 })
 
 local group = vim.api.nvim_create_augroup('user.treesitter', { clear = true })
