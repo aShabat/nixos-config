@@ -10,7 +10,7 @@ nvim_treesitter.install({ 'nix', 'lua', 'fennel', 'c', 'vim', 'vimdoc', 'query' 
 vim.api.nvim_create_autocmd('PackChanged', {
   callback = function(ev)
     if ev.data.spec.name == 'nvim-treesitter' and ev.data.kind ~= 'delete' then
-      nvim_treesitter.update()
+      require('nvim-treesitter').update()
     end
   end,
 })
