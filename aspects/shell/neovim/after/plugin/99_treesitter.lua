@@ -40,3 +40,5 @@ vim.keymap.set('n', 'gC', function()
   local tc = require 'treesitter-context'
   return tc.go_to_context(vim.v.count1)
 end, { silent = true })
+
+vim.g.rainbow_delimiters = { blacklist = { 'vim', 'vimdoc' } }
