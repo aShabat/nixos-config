@@ -21,6 +21,7 @@ conform.setup {
   formatters_by_ft = formatters_by_ft_optional {
     -- nixpkgs:alejandra
     nix = { 'alejandra' },
+    gleam = { 'gleam' },
     lua = { 'stylua' },
     fish = { 'fish_indent' },
     uiua = { 'uiua' },
