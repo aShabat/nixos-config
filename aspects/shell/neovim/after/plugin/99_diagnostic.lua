@@ -12,6 +12,7 @@ vim.diagnostic.config {
   virtual_lines = {
     current_line = true,
     severity = { min = vim.diagnostic.severity.INFO },
+    source = 'if_many',
   },
   virtual_text = {
     current_line = false,
@@ -20,5 +21,7 @@ vim.diagnostic.config {
     virt_text_pos = 'eol',
   },
 }
+
+vim.opt.updatetime = 10
 
 vim.keymap.set('n', '<LocalLeader>D', vim.diagnostic.open_float)
