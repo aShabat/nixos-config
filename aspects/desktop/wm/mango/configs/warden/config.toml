@@ -1,6 +1,6 @@
 [global]
 source = ["~/.config/mango-common/config.toml"]
-exec_once = ["gamescope --steam -W 1920 -H 1080 -f -- steam", "ghostty --title=btop -e btop", "Discord"]
+exec_once = ["gamescope --steam -W 1920 -H 1080 -f -r 144 --adaptive-sync -F fsr --fsr-sharpness 5 -- steam", "ghostty --title=btop -e btop", "Discord"]
 
 [[rule.monitor_rule]]
 name = "^DP-3$"
@@ -10,6 +10,7 @@ refresh = 144
 x = 1080
 y = 470
 primary = 1
+vrr = 1
 
 [[rule.monitor_rule]]
 name = "^HDMI-A-1$"
