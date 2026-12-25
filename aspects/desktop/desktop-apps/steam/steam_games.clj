@@ -22,7 +22,7 @@
   (let [librarycache (str steam-root "/appcache/librarycache/" appid)
         globs '("logo.png" "library_600x900.jpg" "library_hero.jpg" "header.jpg")]
     (or
-     (str (some #(first (fs/glob librarycache %)) globs))
+     (str (some #(first (fs/glob librarycache (str "**/" %))) globs))
      "steam")))
 
 (defn installed-game [manifest]
