@@ -285,6 +285,7 @@
         "nix-index-database": "nix-index-database",
         "nixpkgs": "nixpkgs_2",
         "nixpkgs-stable": "nixpkgs-stable",
+        "somewm": "somewm",
         "uiua": "uiua"
       }
     },
@@ -329,6 +330,26 @@
       "original": {
         "owner": "wlrfx",
         "repo": "scenefx",
+        "type": "github"
+      }
+    },
+    "somewm": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798611072,
+        "narHash": "sha256-N0yQpaYdzB3t5JwVGDl6Dx0m7VOcZ0T76He6yeaL6Tg=",
+        "owner": "trip-zip",
+        "repo": "somewm",
+        "rev": "ec9d9f687a27a0a5e93ce1d4270d6f3cbbfce408",
+        "type": "github"
+      },
+      "original": {
+        "owner": "trip-zip",
+        "repo": "somewm",
         "type": "github"
       }
     },

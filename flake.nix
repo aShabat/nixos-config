@@ -33,6 +33,10 @@
     };
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.11";
+    somewm = {
+      url = "github:trip-zip/somewm";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     uiua = {
       url = "github:uiua-lang/uiua";
       inputs = {
