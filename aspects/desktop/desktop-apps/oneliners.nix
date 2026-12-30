@@ -26,6 +26,11 @@
       nemo-with-extensions
       spotify
     ];
+
+    home.sessionVariables = {
+      QT_QPA_PLATFORMTHEME = "xdgdesktopportal";
+      TDESKTOP_USE_GTK_FILE_DIALOG = "1";
+    };
   };
 
   persist.home.directories = [
