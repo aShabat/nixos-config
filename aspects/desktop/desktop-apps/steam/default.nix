@@ -11,6 +11,7 @@ in {
           XDG_CONFIG_HOME = "${steam-home}/.config";
           XDG_STATE_HOME = "${steam-home}/.local/state";
           XDG_CACHE_HOME = "/home/anton/.cache";
+          MANGOHUD_CONFIGFILE = "/home/anton/.config/MangoHud/MangoHud.conf";
         };
       };
     };
@@ -23,6 +24,16 @@ in {
   homeManager = {pkgs, ...}: let
     steam_games = utils.mkScript pkgs ./steam_games.clj;
   in {
+    programs.mangohud = {
+      enable = true;
+      settings = {
+        font_size = 15;
+        font_size_text = 15;
+        position = "top-right";
+        no_display = true;
+      };
+    };
+
     systemd.user.services.steam-game-entries = {
       Unit = {
         Description = "Generate XDG entries for installed Steam games";
