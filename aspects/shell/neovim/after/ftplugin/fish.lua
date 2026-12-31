@@ -1,1 +1,1 @@
-vim.opt.shiftwidth = 4
+vim.bo.shiftwidth = 4
