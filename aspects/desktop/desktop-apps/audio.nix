@@ -55,4 +55,6 @@
       wireplumber.enable = true;
     };
   };
+
+  persist.home.directories = [".local/state/wireplumber"];
 }

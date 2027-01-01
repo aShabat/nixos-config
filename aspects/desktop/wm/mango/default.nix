@@ -34,4 +34,6 @@
   };
 
   provides.to-users.includes = [aspect-utils.self];
+
+  persist.home.directories = [".local/state/noctalia"];
 }
